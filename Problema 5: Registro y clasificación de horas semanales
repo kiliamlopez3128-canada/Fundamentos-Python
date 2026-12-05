@@ -1,0 +1,44 @@
+# Universidad Nacional Abierta y a Distancia - UNAD
+# Programa académico: Ingeniería de Sistemas
+# Estudiante: Kiliam Fabián López Calderón
+# Curso: Fundamentos de Programación
+# Actividad: Fase 5 - Evaluación Final POA
+# Problema 5: Registro y clasificación de horas semanales
+
+
+def calcular_total_y_clasificar(recurso):
+    """Calcula las horas semanales y clasifica la jornada de un recurso."""
+
+    nombre = recurso[0]
+    total_horas = sum(recurso[1:])
+
+    if total_horas > 40:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estándar"
+
+    return nombre, total_horas, clasificacion
+
+
+def main():
+    # Cada fila contiene: nombre, lunes, martes, miércoles, jueves y viernes.
+    matriz_horas = [
+        ["Ana", 8, 8, 8, 8, 8],
+        ["Luis", 9, 8, 8, 8, 8],
+        ["Marta", 7, 8, 8, 7, 8],
+        ["Carlos", 8, 9, 8, 9, 8]
+    ]
+
+    print("REPORTE DE HORAS TRABAJADAS")
+    print("-" * 58)
+    print(f"{'Recurso':<12}{'Total semanal':<18}{'Clasificación'}")
+    print("-" * 58)
+
+    # Se recorren los cuatro recursos y se muestra su resultado.
+    for recurso in matriz_horas:
+        nombre, total, clasificacion = calcular_total_y_clasificar(recurso)
+        print(f"{nombre:<12}{total:<18}{clasificacion}")
+
+
+if __name__ == "__main__":
+    main()
